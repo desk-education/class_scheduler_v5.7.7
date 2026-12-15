@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Portal & System Branding Console</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Standalone Offline Tailwind CSS Core Script (Aligned with system.html for offline resilience) -->
+  <script>
+    /* Standalone Offline Tailwind-like utility generator */
+    (function() {
+      const style = document.createElement('style');
+      style.textContent = `
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        body { margin: 0; line-height: inherit; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-slate-300 { background-color: #cbd5e1; }
+        .bg-slate-700 { background-color: #334155; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-700 { background-color: #4338ca; }
+        .bg-blue-50 { background-color: #eff6ff; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-rose-600 { background-color: #e11d48; }
+        .bg-rose-700 { background-color: #be123c; }
+        .bg-white { background-color: #ffffff; }
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-slate-950 { color: #020617; }
+        .text-indigo-500 { color: #6366f1; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-blue-700 { color: #1d4ed8; }
+        .text-amber-300 { color: #fde047; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-500 { color: #f59e0b; }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-800 { color: #92400e; }
+        .text-emerald-400 { color: #34d399; }
+        .text-emerald-700 { color: #047857; }
+        .text-rose-500 { color: #f43f5e; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-700 { color: #be123c; }
+        .border { border-width: 1px; }
+        .border-t { border-top-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-b-4 { border-bottom-width: 4px; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-400 { border-color: #fbbf24; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none !important; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .w-full { width: 100%; }
+        .w-12 { width: 3rem; }
+        .w-14 { width: 3.5rem; }
+        .w-16 { width: 4rem; }
+        .h-10 { height: 2.5rem; }
+        .h-12 { height: 3rem; }
+        .h-16 { height: 4rem; }
+        .min-h-screen { min-height: 100vh; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-7xl { max-width: 80rem; }
+        .max-h-64 { max-height: 16rem; }
+        .overflow-y-auto { overflow-y: auto; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-4 { padding-top: 1rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mr-1\.5 { margin-right: 0.375rem; }
+        .mr-2 { margin-right: 0.5rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+        .space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-mono { font-family: monospace; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .sticky { position: sticky; }
+        .fixed { position: fixed; }
+        .top-0 { top: 0; }
+        .bottom-5 { bottom: 1.25rem; }
+        .right-5 { right: 1.25rem; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 1024px) {
+          .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+          .lg\:col-span-7 { grid-column: span 7 / span 7; }
+          .lg\:col-span-5 { grid-column: span 5 / span 5; }
+          .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+  </script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Firebase Web SDK Compatibility Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- Consolidated Shared Firebase Configuration -->
+  <script src="firebase-config.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 10% 10%, rgba(18, 52, 90, 0.05), transparent 30rem),
+                  radial-gradient(circle at 90% 90%, rgba(244, 180, 0, 0.08), transparent 25rem),
+                  #f1f5f9;
+    }
+    
+    .card-shadow {
+      box-shadow: 0 15px 35px -5px rgba(18, 52, 90, 0.12), 0 5px 15px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- Developer Navigation Header -->
+  <header class="bg-slate-900 text-white border-b-4 border-amber-400 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="p-2 bg-amber-500 rounded-lg text-slate-950 font-bold">
+          <i class="fa-solid fa-code text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Developer Maintenance Console</h1>
+          <p class="text-xs text-amber-300">Class Scheduler • System Branding & Global Settings</p>
+        </div>
+      </div>
+
+      <!-- Navigation & Action Buttons -->
+      <div class="flex items-center space-x-3">
+        <!-- Go Back to Log-in Screen Button -->
+        <a href="index.html" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700 transition shadow-sm">
+          <i class="fa-solid fa-arrow-left mr-2 text-amber-400"></i> Go Back to Log-in Screen
+        </a>
+        
+        <!-- Go to App Button -->
+        <a href="index.html" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-md">
+          <i class="fa-solid fa-gauge mr-2"></i> Open App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- Developer Authentication Overlay Screen (If Unauthenticated) -->
+    <section id="dev-auth-card" class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 card-shadow transition-all duration-300">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl mx-auto flex items-center justify-center text-2xl mb-3 border border-amber-200">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Developer Access</h2>
+        <p class="text-xs text-slate-500 mt-1">Please enter developer security credentials to modify system configuration.</p>
+      </div>
+
+      <div id="auth-error-msg" class="hidden mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg flex items-center">
+        <i class="fa-solid fa-circle-exclamation text-rose-500 mr-2 text-sm"></i>
+        <span id="auth-error-text">Invalid developer credentials. Please try again.</span>
+      </div>
+
+      <form onsubmit="handleDevLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Developer Email</label>
+          <input type="email" id="dev-username" required autocomplete="username" placeholder="Enter developer email" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Developer Password</label>
+          <input type="password" id="dev-password" required autocomplete="current-password" placeholder="Enter developer password" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm rounded-xl transition shadow-md flex items-center justify-center">
+          <i class="fa-solid fa-key mr-2"></i> Authenticate Developer
+        </button>
+      </form>
+
+      <!-- Go Back Button Inside Authentication Card -->
+      <div class="mt-6 pt-4 border-t border-slate-200 text-center">
+        <a href="index.html" class="inline-flex items-center text-xs font-bold text-slate-500 hover:text-slate-800 transition">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> Return to Main Log-in Screen
+        </a>
+      </div>
+    </section>
+
+    <!-- Developer Settings Dashboard (Visible Upon Authentication) -->
+    <section id="dev-dashboard" class="hidden space-y-6">
+
+      <!-- Status Banner -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center space-x-3">
+          <span class="p-2.5 bg-amber-500 text-slate-950 rounded-xl text-lg font-bold"><i class="fa-solid fa-sliders"></i></span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Branding & System Customization Engine</h3>
+            <p class="text-xs text-slate-600">Changes configured here dynamically sync to the login screen and Firebase Cloud Database as you type.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button onclick="handleDevLogout()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center">
+            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Lock Console
+          </button>
+        </div>
+      </div>
+
+      <!-- Developer Console Sub-Navigation Tabs -->
+      <div class="flex space-x-2 bg-white p-1.5 rounded-2xl border border-slate-200 card-shadow">
+        <button type="button" id="dev-tab-btn-branding" onclick="switchDevConsoleTab('branding')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 text-amber-400 transition">
+          <i class="fa-solid fa-palette mr-1.5"></i> Branding & Quick Links
+        </button>
+        <button type="button" id="dev-tab-btn-roster" onclick="switchDevConsoleTab('roster')" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-users-gear mr-1.5"></i> Faculty & Section Roster (Firebase Config)
+        </button>
+      </div>
+
+      <!-- TAB 1: BRANDING & QUICK LINKS -->
+      <div id="dev-panel-branding" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Form Panel Column -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 card-shadow">
+          <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center">
+            <i class="fa-solid fa-palette text-amber-500 mr-2"></i> Custom School Branding Parameters
+          </h3>
+
+          <form id="dev-branding-form" onsubmit="handleSaveBranding(event)" class="space-y-4">
+            
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">School / Institution Name</label>
+              <input type="text" id="cfg-header" placeholder="e.g. Don Vicente Rama Memorial NHS" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none transition" oninput="handleLiveInputSync()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Department / Subtitle Tagline</label>
+              <input type="text" id="cfg-subtitle" placeholder="e.g. Grade 12 Class Scheduling System" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none transition" oninput="handleLiveInputSync()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">School Logo Image URL</label>
+              <input type="url" id="cfg-logo" placeholder="https://example.com/school-logo.png" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none transition" oninput="handleLiveInputSync()">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">System Footer & Copyright Notice</label>
+              <input type="text" id="cfg-footer" placeholder="e.g. Class Scheduler • Authorized access only" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 outline-none transition" oninput="handleLiveInputSync()">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Theme Primary Color</label>
+                <div class="flex items-center space-x-2">
+                  <input type="color" id="cfg-color-primary" value="#12345a" class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer" oninput="handleLiveInputSync()">
+                  <span id="cfg-color-primary-hex" class="font-mono text-xs text-slate-600 font-bold">#12345a</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Theme Accent Color</label>
+                <div class="flex items-center space-x-2">
+                  <input type="color" id="cfg-color-accent" value="#f4b400" class="h-10 w-14 rounded-lg border border-slate-300 cursor-pointer" oninput="handleLiveInputSync()">
+                  <span id="cfg-color-accent-hex" class="font-mono text-xs text-slate-600 font-bold">#f4b400</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-3 justify-end">
+              <button type="button" onclick="resetBrandingDefaults()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Defaults
+              </button>
+              <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-md">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save & Apply Changes
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Real-Time Header Live Preview Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 card-shadow">
+            <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center">
+              <i class="fa-solid fa-eye text-indigo-500 mr-2"></i> Real-Time Interface Preview
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Simulated preview of how your updated header branding will render across system screens.</p>
+
+            <!-- Preview Card Component -->
+            <div id="preview-header-box" class="rounded-2xl overflow-hidden shadow-lg border border-slate-300 transition-all duration-300" style="background-color: #12345a; border-bottom: 4px solid #f4b400;">
+              <div class="p-4 flex items-center space-x-3 text-white">
+                <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img id="preview-logo-img" class="w-full h-full object-contain hidden" alt="School Logo">
+                  <span id="preview-logo-fallback" class="text-2xl"><i class="fa-solid fa-school"></i></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p id="preview-eyebrow" class="text-[10px] font-bold uppercase tracking-widest text-amber-300">School Scheduling System</p>
+                  <h4 id="preview-title" class="font-bold text-sm sm:text-base leading-snug truncate">Grade 12 Class Scheduler</h4>
+                  <p id="preview-subtitle" class="text-xs text-slate-200 truncate mt-0.5">Secure access for authorized users</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Footer -->
+            <div class="mt-4 p-3 bg-slate-100 rounded-xl text-center text-xs text-slate-600 font-medium" id="preview-footer-text">
+              Class Scheduler • Authorized access only
+            </div>
+          </div>
+
+          <!-- Developer Quick Links: Main Console and Reserved Future Upgrade Links -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 card-shadow">
+            <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center">
+              <i class="fa-solid fa-link text-indigo-500 mr-2"></i> Developer Quick Links
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Open the developer maintenance screen or use these reserved spaces for future system upgrades.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- Link Button 1: Redirect to the generator.html screen -->
+              <a href="generator.html" class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition shadow-sm" aria-label="Open Developer Maintenance Console">
+                <i class="fa-solid fa-screwdriver-wrench mr-2"></i> Access code Generator
+              </a>
+
+              <!-- Link Button 2: Redirect to newadmin.html -->
+              <a href="newadmin.html" class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition shadow-sm" aria-label="Open Developer Maintenance Console">
+                <i class="fa-solid fa-screwdriver-wrench mr-2"></i> Create New Admin User
+              </a>
+
+              <!-- Link Button 3: Reserved for a future upgrade -->
+              <a href="#" onclick="event.preventDefault();" aria-disabled="true" title="Reserved for a future upgrade" class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 cursor-not-allowed opacity-80">
+                <i class="fa-solid fa-layer-group mr-2"></i> Future Upgrade 2
+              </a>
+
+              <!-- Link Button 4: Reserved for a future upgrade -->
+              <a href="#" onclick="event.preventDefault();" aria-disabled="true" title="Reserved for a future upgrade" class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 cursor-not-allowed opacity-80">
+                <i class="fa-solid fa-rocket mr-2"></i> Future Upgrade 3
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: FACULTY & SECTION ROSTER MANAGEMENT (Firebase config/teachers & config/sections) -->
+      <div id="dev-panel-roster" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Faculty Roster Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center">
+                <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-2"></i> Faculty Roster (<span id="roster-teacher-count">0</span>)
+              </h3>
+              <p class="text-xs text-slate-500">Synced with Realtime Database node: <code>config/teachers</code></p>
+            </div>
+            <button type="button" onclick="seedDefaultRoster('teachers')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Seed Defaults
+            </button>
+          </div>
+
+          <form onsubmit="handleAddTeacherRoster(event)" class="flex gap-2">
+            <input type="text" id="new-teacher-name" required placeholder="e.g. DELA CRUZ or A. SANTOS" class="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold uppercase focus:ring-2 focus:ring-indigo-500 outline-none">
+            <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Add Teacher
+            </button>
+          </form>
+
+          <div id="roster-teacher-list" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Sections Roster Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center">
+                <i class="fa-solid fa-school text-amber-500 mr-2"></i> Class Sections (<span id="roster-section-count">0</span>)
+              </h3>
+              <p class="text-xs text-slate-500">Synced with Realtime Database node: <code>config/sections</code></p>
+            </div>
+            <button type="button" onclick="seedDefaultRoster('sections')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Seed Defaults
+            </button>
+          </div>
+
+          <form onsubmit="handleAddSectionRoster(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input type="text" id="new-section-name" required placeholder="e.g. STEM 4" class="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold uppercase focus:ring-2 focus:ring-amber-500 outline-none">
+            <select id="new-section-track" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:ring-2 focus:ring-amber-500 outline-none">
+              <option value="ACADEMIC">ACADEMIC</option>
+              <option value="TVL">TVL</option>
+            </select>
+            <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Add Section
+            </button>
+          </form>
+
+          <div id="roster-section-list" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="dev-toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <i id="dev-toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="dev-toast-msg">Settings saved successfully.</span>
+  </div>
+
+  <footer class="bg-slate-900 text-slate-400 text-center text-xs py-4 border-t border-slate-800">
+    Developer Maintenance Console • Authorized Engineering Personnel Only
+  </footer>
+
+  <script>
+    // --- SHARED STORAGE KEY WITH index.html ---
+    const BRANDING_STORAGE_KEY = "classSchedulerLoginBrandingV1";
+
+    // SECURITY SETUP REQUIRED BEFORE DEPLOYMENT:
+    // 1. Enable Email/Password in Firebase Authentication and create the developer account.
+    // 2. In Realtime Database, create developerAccess/{that Firebase user's UID} with:
+    //    { "enabled": true, "role": "developer" }
+    // 3. Set strict Realtime Database Security Rules. Never allow public writes to appBranding.
+    // 4. Do not store raw passwords or reusable password hashes in Realtime Database.
+
+    // Firebase References (Initialized using consolidated firebaseConfig from firebase-config.js)
+    let db = null;
+    let auth = null;
+    let brandingRef = null;
+    let teachersConfigRef = null;
+    let sectionsConfigRef = null;
+
+    let managedTeachers = [...DEFAULT_FACULTY_TEACHERS];
+    let managedSections = [...DEFAULT_SCHOOL_SECTIONS];
+
+    try {
+      if (typeof firebase !== 'undefined' && typeof firebaseConfig !== 'undefined') {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.database();
+        auth = firebase.auth();
+        brandingRef = db.ref('appBranding');
+        teachersConfigRef = db.ref('config/teachers');
+        sectionsConfigRef = db.ref('config/sections');
+      }
+    } catch(e) {
+      console.warn("Firebase not loaded on dev.html", e);
+    }
+
+    // Default Configuration Object
+    const DEFAULT_BRANDING = {
+      header: "Grade 12 Class Scheduler",
+      subtitle: "Secure access for authorized users",
+      logoUrl: "",
+      footer: "Class Scheduler • Authorized access only",
+      colorPrimary: "#12345a",
+      colorAccent: "#f4b400"
+    };
+
+    // --- SECURE DEVELOPER AUTHENTICATION ---
+    // IMPORTANT:
+    // Do NOT store developer passwords as plain text in Firebase Realtime Database.
+    // Firebase Authentication securely verifies the email/password credential.
+    // Realtime Database stores only the authorization record:
+    // developerAccess/{uid} = { enabled: true, role: "developer" }
+    // Configure strict Firebase Security Rules so only authorized developers can
+    // read/write appBranding and users can read only their own developerAccess record.
+
+    let developerAuthorized = false;
+
+    // Session Verification
+    window.onload = function() {
+      showAuthCard();
+
+      if (!auth || !db) {
+        showAuthError("Firebase could not initialize. Check the Firebase configuration and network connection.");
+        return;
+      }
+
+      // Never trust sessionStorage as proof of developer authorization.
+      // Re-check Firebase identity and the developer role on every page load.
+      auth.onAuthStateChanged(async function(user) {
+        if (!user) {
+          developerAuthorized = false;
+          sessionStorage.removeItem("dev_authenticated");
+          showAuthCard();
+          return;
+        }
+
+        try {
+          const accessSnapshot = await db.ref("developerAccess/" + user.uid).once("value");
+          const access = accessSnapshot.val();
+
+          if (access && access.enabled === true && access.role === "developer") {
+            developerAuthorized = true;
+            sessionStorage.setItem("dev_authenticated", "true");
+            showDashboard();
+          } else {
+            developerAuthorized = false;
+            sessionStorage.removeItem("dev_authenticated");
+            await auth.signOut();
+            showAuthCard();
+            showAuthError("This Firebase account is not authorized to access the Developer Maintenance Console.");
+          }
+        } catch (err) {
+          console.error("Developer authorization check failed:", err);
+          developerAuthorized = false;
+          sessionStorage.removeItem("dev_authenticated");
+          showAuthCard();
+          showAuthError("Unable to verify developer permissions. Check Firebase Realtime Database rules and your network connection.");
+        }
+      });
+    };
+
+    // Developer Authentication Logic
+    async function handleDevLogin(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("dev-username").value.trim();
+      const pass = document.getElementById("dev-password").value;
+
+      if (!auth || !db) {
+        showAuthError("Firebase Authentication or Realtime Database is unavailable.");
+        return;
+      }
+
+      const submitButton = e.submitter || document.querySelector('#dev-auth-card button[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.classList.add("opacity-60", "cursor-not-allowed");
+      }
+
+      try {
+        // Firebase Authentication verifies the password; it is never stored in RTDB.
+        const credential = await auth.signInWithEmailAndPassword(email, pass);
+        const user = credential.user;
+
+        if (!user) {
+          throw new Error("Firebase Authentication did not return a user.");
+        }
+
+        // A valid Firebase account is not automatically a developer.
+        // Verify the explicit developer role stored in Realtime Database.
+        const accessSnapshot = await db.ref("developerAccess/" + user.uid).once("value");
+        const access = accessSnapshot.val();
+
+        if (!access || access.enabled !== true || access.role !== "developer") {
+          developerAuthorized = false;
+          sessionStorage.removeItem("dev_authenticated");
+          await auth.signOut();
+          showAuthError("Your account is valid, but it does not have developer privileges.");
+          return;
+        }
+
+        developerAuthorized = true;
+        sessionStorage.setItem("dev_authenticated", "true");
+        document.getElementById("auth-error-msg").classList.add("hidden");
+        showDashboard();
+        showToast("Developer authenticated successfully.", "success");
+      } catch (err) {
+        console.error("Developer sign-in failed:", err);
+        developerAuthorized = false;
+        sessionStorage.removeItem("dev_authenticated");
+
+        let message = "Developer sign-in failed. Verify your email and password.";
+        if (err && (err.code === "auth/invalid-credential" ||
+                    err.code === "auth/user-not-found" ||
+                    err.code === "auth/wrong-password")) {
+          message = "Invalid developer email or password.";
+        } else if (err && err.code === "auth/too-many-requests") {
+          message = "Too many sign-in attempts. Please wait before trying again.";
+        } else if (err && err.code === "auth/operation-not-allowed") {
+          message = "Email/password sign-in is not enabled in Firebase Authentication.";
+        } else if (err && err.code === "auth/network-request-failed") {
+          message = "Network error. Check your internet connection and try again.";
+        }
+
+        showAuthError(message);
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.classList.remove("opacity-60", "cursor-not-allowed");
+        }
+      }
+    }
+
+    function showAuthError(message) {
+      const errorBox = document.getElementById("auth-error-msg");
+      const errorText = document.getElementById("auth-error-text");
+      if (errorText) errorText.innerText = message;
+      if (errorBox) errorBox.classList.remove("hidden");
+    }
+
+    async function handleDevLogout() {
+      developerAuthorized = false;
+      sessionStorage.removeItem("dev_authenticated");
+
+      try {
+        if (auth && auth.currentUser) {
+          await auth.signOut();
+        }
+      } catch (err) {
+        console.error("Firebase sign-out failed:", err);
+      }
+
+      showAuthCard();
+      showToast("Developer console locked.", "info");
+    }
+
+    function showAuthCard() {
+      document.getElementById("dev-auth-card").classList.remove("hidden");
+      document.getElementById("dev-dashboard").classList.add("hidden");
+    }
+
+    function showDashboard() {
+      if (!developerAuthorized) {
+        showAuthCard();
+        return;
+      }
+      document.getElementById("dev-auth-card").classList.add("hidden");
+      document.getElementById("dev-dashboard").classList.remove("hidden");
+      loadBrandingSettings();
+      initRosterListeners();
+    }
+
+    // --- DEVELOPER CONSOLE SUB-TABS ---
+    function switchDevConsoleTab(tab) {
+      const brandingPanel = document.getElementById("dev-panel-branding");
+      const rosterPanel = document.getElementById("dev-panel-roster");
+      const brandingBtn = document.getElementById("dev-tab-btn-branding");
+      const rosterBtn = document.getElementById("dev-tab-btn-roster");
+
+      if (tab === "roster") {
+        brandingPanel.classList.add("hidden");
+        rosterPanel.classList.remove("hidden");
+        rosterBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 text-amber-400 transition";
+        brandingBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition";
+      } else {
+        rosterPanel.classList.add("hidden");
+        brandingPanel.classList.remove("hidden");
+        brandingBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-900 text-amber-400 transition";
+        rosterBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition";
+      }
+    }
+
+    // --- FACULTY & SECTION ROSTER MANAGEMENT (Firebase config/teachers & config/sections) ---
+    function escapeDevHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initRosterListeners() {
+      if (!teachersConfigRef || !sectionsConfigRef) return;
+
+      teachersConfigRef.on("value", async (snapshot) => {
+        const val = snapshot.val();
+        if (val && Array.isArray(val)) {
+          managedTeachers = val;
+        } else if (val && typeof val === "object") {
+          managedTeachers = Object.values(val);
+        } else {
+          managedTeachers = [...DEFAULT_FACULTY_TEACHERS];
+          await teachersConfigRef.set(managedTeachers).catch(e => console.warn("Initial teachers seed skipped:", e));
+        }
+        renderRosterLists();
+      });
+
+      sectionsConfigRef.on("value", async (snapshot) => {
+        const val = snapshot.val();
+        if (val && Array.isArray(val)) {
+          managedSections = val;
+        } else if (val && typeof val === "object") {
+          managedSections = Object.values(val);
+        } else {
+          managedSections = [...DEFAULT_SCHOOL_SECTIONS];
+          await sectionsConfigRef.set(managedSections).catch(e => console.warn("Initial sections seed skipped:", e));
+        }
+        renderRosterLists();
+      });
+    }
+
+    function renderRosterLists() {
+      const teacherListEl = document.getElementById("roster-teacher-list");
+      const sectionListEl = document.getElementById("roster-section-list");
+      document.getElementById("roster-teacher-count").innerText = managedTeachers.length;
+      document.getElementById("roster-section-count").innerText = managedSections.length;
+
+      teacherListEl.innerHTML = managedTeachers.map((t, idx) => `
+        <div class="px-3.5 py-2 flex items-center justify-between text-xs hover:bg-white transition">
+          <span class="font-bold text-slate-800">${escapeDevHTML(t)}</span>
+          <button type="button" onclick="removeTeacherFromRoster(${idx})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5 rounded hover:bg-rose-50 transition">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+
+      sectionListEl.innerHTML = managedSections.map((s, idx) => {
+        const badge = s.track === "TVL"
+          ? "bg-amber-100 text-amber-800"
+          : "bg-blue-100 text-blue-700";
+        return `
+          <div class="px-3.5 py-2 flex items-center justify-between text-xs hover:bg-white transition">
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-slate-800">${escapeDevHTML(s.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${escapeDevHTML(s.track)}</span>
+            </div>
+            <button type="button" onclick="removeSectionFromRoster(${idx})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5 rounded hover:bg-rose-50 transition">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleAddTeacherRoster(e) {
+      e.preventDefault();
+      if (!developerAuthorized || !teachersConfigRef) return;
+
+      const input = document.getElementById("new-teacher-name");
+      const name = input.value.trim().toUpperCase();
+      if (!name) return;
+
+      if (managedTeachers.includes(name)) {
+        showToast("Teacher already exists in roster.", "warning");
+        return;
+      }
+
+      const updated = [...managedTeachers, name];
+      try {
+        await teachersConfigRef.set(updated);
+        input.value = "";
+        showToast(`Added ${name} to Firebase faculty roster.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to update Firebase faculty roster.", "warning");
+      }
+    }
+
+    async function removeTeacherFromRoster(index) {
+      if (!developerAuthorized || !teachersConfigRef) return;
+      const target = managedTeachers[index];
+      if (!confirm(`Remove teacher "${target}" from the system roster?`)) return;
+
+      const updated = managedTeachers.filter((_, i) => i !== index);
+      try {
+        await teachersConfigRef.set(updated);
+        showToast(`Removed ${target} from faculty roster.`, "info");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to remove teacher.", "warning");
+      }
+    }
+
+    async function handleAddSectionRoster(e) {
+      e.preventDefault();
+      if (!developerAuthorized || !sectionsConfigRef) return;
+
+      const nameInput = document.getElementById("new-section-name");
+      const trackSelect = document.getElementById("new-section-track");
+      const name = nameInput.value.trim().toUpperCase();
+      const track = trackSelect.value;
+
+      if (!name) return;
+      if (managedSections.some(s => s.name.toUpperCase() === name)) {
+        showToast("Section already exists in roster.", "warning");
+        return;
+      }
+
+      const updated = [...managedSections, { name, track }];
+      try {
+        await sectionsConfigRef.set(updated);
+        nameInput.value = "";
+        showToast(`Added section ${name} (${track}) to Firebase.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to update Firebase sections.", "warning");
+      }
+    }
+
+    async function removeSectionFromRoster(index) {
+      if (!developerAuthorized || !sectionsConfigRef) return;
+      const target = managedSections[index];
+      if (!confirm(`Remove section "${target.name}" from the system roster?`)) return;
+
+      const updated = managedSections.filter((_, i) => i !== index);
+      try {
+        await sectionsConfigRef.set(updated);
+        showToast(`Removed section ${target.name}.`, "info");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to remove section.", "warning");
+      }
+    }
+
+    async function seedDefaultRoster(type) {
+      if (!developerAuthorized) return;
+      if (type === "teachers" && teachersConfigRef) {
+        if (!confirm("Reset faculty list in Firebase back to the default 35 teachers?")) return;
+        await teachersConfigRef.set([...DEFAULT_FACULTY_TEACHERS]);
+        showToast("Default faculty roster restored to Firebase.", "success");
+      } else if (type === "sections" && sectionsConfigRef) {
+        if (!confirm("Reset sections list in Firebase back to the default 21 sections?")) return;
+        await sectionsConfigRef.set([...DEFAULT_SCHOOL_SECTIONS]);
+        showToast("Default sections roster restored to Firebase.", "success");
+      }
+    }
+
+    // Get current input configuration values
+    function getCurrentSettingsFromInputs() {
+      return {
+        header: document.getElementById("cfg-header").value.trim() || DEFAULT_BRANDING.header,
+        subtitle: document.getElementById("cfg-subtitle").value.trim() || DEFAULT_BRANDING.subtitle,
+        logoUrl: document.getElementById("cfg-logo").value.trim(),
+        footer: document.getElementById("cfg-footer").value.trim() || DEFAULT_BRANDING.footer,
+        colorPrimary: document.getElementById("cfg-color-primary").value,
+        colorAccent: document.getElementById("cfg-color-accent").value
+      };
+    }
+
+    // Load Branding Settings
+    function loadBrandingSettings() {
+      const stored = localStorage.getItem(BRANDING_STORAGE_KEY) || localStorage.getItem("dev_branding_settings");
+      let settings = DEFAULT_BRANDING;
+
+      if (stored) {
+        try {
+          settings = { ...DEFAULT_BRANDING, ...JSON.parse(stored) };
+        } catch(e) {
+          settings = DEFAULT_BRANDING;
+        }
+      }
+
+      document.getElementById("cfg-header").value = settings.header;
+      document.getElementById("cfg-subtitle").value = settings.subtitle;
+      document.getElementById("cfg-logo").value = settings.logoUrl;
+      document.getElementById("cfg-footer").value = settings.footer;
+      document.getElementById("cfg-color-primary").value = settings.colorPrimary;
+      document.getElementById("cfg-color-accent").value = settings.colorAccent;
+
+      updateLivePreview();
+    }
+
+    // Live Input Handler - Triggers live preview & cross-window sync in real-time
+    function handleLiveInputSync() {
+      updateLivePreview();
+      
+      const settings = getCurrentSettingsFromInputs();
+      localStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(settings));
+
+      // Sync to Firebase Database if online
+      if (brandingRef) {
+        brandingRef.set(settings).catch(err => console.warn("Firebase live sync warn:", err));
+      }
+    }
+
+    // Dynamic Live Preview Handler
+    function updateLivePreview() {
+      const settings = getCurrentSettingsFromInputs();
+
+      document.getElementById("cfg-color-primary-hex").innerText = settings.colorPrimary.toUpperCase();
+      document.getElementById("cfg-color-accent-hex").innerText = settings.colorAccent.toUpperCase();
+
+      document.getElementById("preview-title").innerText = settings.header;
+      document.getElementById("preview-subtitle").innerText = settings.subtitle;
+      document.getElementById("preview-footer-text").innerText = settings.footer;
+
+      const headerBox = document.getElementById("preview-header-box");
+      headerBox.style.backgroundColor = settings.colorPrimary;
+      headerBox.style.borderBottomColor = settings.colorAccent;
+
+      const logoImg = document.getElementById("preview-logo-img");
+      const logoFallback = document.getElementById("preview-logo-fallback");
+
+      if (settings.logoUrl) {
+        logoImg.src = settings.logoUrl;
+        logoImg.onload = () => {
+          logoImg.classList.remove("hidden");
+          logoFallback.classList.add("hidden");
+        };
+        logoImg.onerror = () => {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        };
+      } else {
+        logoImg.classList.add("hidden");
+        logoFallback.classList.remove("hidden");
+      }
+    }
+
+    // Explicit Form Submission Handler
+    async function handleSaveBranding(e) {
+      if (e) e.preventDefault();
+
+      // Defense in depth: do not save branding from an unverified browser session.
+      if (!developerAuthorized || !auth || !auth.currentUser) {
+        showToast("Save denied: please authenticate as an authorized developer.", "warning");
+        showAuthCard();
+        return;
+      }
+
+      const settings = getCurrentSettingsFromInputs();
+
+      // Save to primary shared local key
+      localStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(settings));
+      localStorage.setItem("dev_branding_settings", JSON.stringify(settings));
+
+      // Sync to Firebase Database only after verified developer authentication.
+      if (brandingRef) {
+        try {
+          await brandingRef.set(settings);
+          showToast("School Logo & Branding saved and synchronized to Cloud Database!", "success");
+        } catch (err) {
+          console.error("Firebase save error:", err);
+          showToast("Saved locally, but Firebase synchronization failed.", "warning");
+        }
+      } else {
+        showToast("Saved locally only. Firebase is unavailable.", "warning");
+      }
+    }
+
+    function resetBrandingDefaults() {
+      if (confirm("Reset all branding options to default system properties?")) {
+        localStorage.removeItem(BRANDING_STORAGE_KEY);
+        localStorage.removeItem("dev_branding_settings");
+        if (brandingRef) brandingRef.remove();
+        loadBrandingSettings();
+        handleSaveBranding(null);
+        showToast("Branding reset to system defaults.", "info");
+      }
+    }
+
+    function showToast(msg, type = "info") {
+      const toast = document.getElementById("dev-toast");
+      const text = document.getElementById("dev-toast-msg");
+      const icon = document.getElementById("dev-toast-icon");
+
+      text.innerText = msg;
+      if (type === "success") {
+        icon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+      } else if (type === "warning") {
+        icon.className = "fa-solid fa-triangle-exclamation text-amber-400 text-lg";
+      } else {
+        icon.className = "fa-solid fa-circle-info text-blue-400 text-lg";
+      }
+
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

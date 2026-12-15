@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Maintenance Console</title>
+  
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h1, h2 { color: var(--accent); margin-top: 0; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: bold; color: var(--muted); }
+    input {
+      width: 100%;
+      padding: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover { filter: brightness(1.1); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .code-box {
+      background: #020617;
+      border: 2px dashed var(--accent);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.5rem;
+      color: #fbbf24;
+      margin: 16px 0;
+      letter-spacing: 2px;
+    }
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .status-banner.error {
+      display: block;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid #f43f5e;
+      color: #fda4af;
+    }
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🛠️ Developer Maintenance Console</h1>
+  <p style="color: var(--muted);">System Administration &amp; Security Controls</p>
+
+  <div id="generatorStatusBanner" class="status-banner"></div>
+
+  <!-- FEATURE: TEACHER REGISTRATION ACCESS CODE GENERATOR (SYNCED WITH FIREBASE config/teacherAccessCode) -->
+  <div class="card" id="generatorCard" style="display: none;">
+    <h2>🔑 Teacher Registration Access Code Generator</h2>
+    <p style="color: var(--muted); font-size: 0.9rem;">
+      Generate an authorized Access Code required for new teachers to register their personal timetable profile.
+      This code syncs globally in Firebase Realtime Database under <code>config/teacherAccessCode</code>.
+    </p>
+
+    <div class="code-box" id="currentCodeDisplay">
+      Loading...
+    </div>
+
+    <div class="field">
+      <label>Custom Teacher Access Code</label>
+      <input type="text" id="customCodeInput" placeholder="Enter custom code e.g. SCH-2026-TEACH">
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button type="button" onclick="generateRandomAccessCode()">⚡ Generate Random Code</button>
+      <button type="button" onclick="saveCustomAccessCode()" style="background: #10b981; color: #fff;">💾 Save Access Code</button>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="dev.html" style="color: var(--accent); text-decoration: none; font-weight: bold;">← Return to Developer Screen</a>
+  </div>
+</div>
+
+<script>
+  const ACCESS_CODE_KEY = "dev_teacher_access_code";
+  let db = null;
+  let auth = null;
+  let accessCodeRef = null;
+  let developerAuthorized = false;
+
+  try {
+    if (typeof firebase !== "undefined" && typeof firebaseConfig !== "undefined") {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.database();
+      auth = firebase.auth();
+      accessCodeRef = db.ref("config/teacherAccessCode");
+    }
+  } catch (err) {
+    console.error("Firebase initialization failed on generator.html:", err);
+  }
+
+  function showBanner(msg, type) {
+    const banner = document.getElementById("generatorStatusBanner");
+    banner.textContent = msg;
+    banner.className = "status-banner " + type;
+  }
+
+  function loadCurrentAccessCode() {
+    if (accessCodeRef) {
+      accessCodeRef.on("value", function(snapshot) {
+        const cloudCode = snapshot.val();
+        const activeCode = (cloudCode && String(cloudCode).trim()) || localStorage.getItem(ACCESS_CODE_KEY) || "TEACHER2026";
+        localStorage.setItem(ACCESS_CODE_KEY, activeCode);
+        document.getElementById("currentCodeDisplay").innerText = activeCode;
+        document.getElementById("customCodeInput").value = activeCode;
+      }, function(err) {
+        console.error("Failed to read config/teacherAccessCode:", err);
+        const fallback = localStorage.getItem(ACCESS_CODE_KEY) || "TEACHER2026";
+        document.getElementById("currentCodeDisplay").innerText = fallback;
+        document.getElementById("customCodeInput").value = fallback;
+        showBanner("Unable to read access code from Firebase. Check Realtime Database security rules.", "error");
+      });
+    } else {
+      const code = localStorage.getItem(ACCESS_CODE_KEY) || "TEACHER2026";
+      document.getElementById("currentCodeDisplay").innerText = code;
+      document.getElementById("customCodeInput").value = code;
+    }
+  }
+
+  function generateRandomAccessCode() {
+    const randomCode = "TEACH-" + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById("customCodeInput").value = randomCode;
+    saveCodeToFirebase(randomCode);
+  }
+
+  function saveCustomAccessCode() {
+    const val = document.getElementById("customCodeInput").value.trim();
+    if (!val) {
+      alert("Please enter a valid access code.");
+      return;
+    }
+    saveCodeToFirebase(val);
+  }
+
+  async function saveCodeToFirebase(code) {
+    if (!developerAuthorized || !auth || !auth.currentUser) {
+      showBanner("Unauthorized: Please sign in as an authorized developer in dev.html first.", "error");
+      return;
+    }
+
+    localStorage.setItem(ACCESS_CODE_KEY, code);
+    document.getElementById("currentCodeDisplay").innerText = code;
+
+    if (accessCodeRef) {
+      try {
+        await accessCodeRef.set(code);
+        showBanner("New Teacher Access Code saved and synced globally to Firebase: " + code, "success");
+      } catch (err) {
+        console.error("Firebase access code save failed:", err);
+        showBanner("Failed to save access code to Firebase Realtime Database. Check security rules.", "error");
+      }
+    } else {
+      showBanner("Firebase is unavailable. Saved locally only: " + code, "error");
+    }
+  }
+
+  window.onload = function() {
+    if (!auth || !db) {
+      showBanner("Firebase could not initialize. Check firebase-config.js and your network connection.", "error");
+      return;
+    }
+
+    // Verify authenticated Firebase developer role before unlocking generator controls
+    auth.onAuthStateChanged(async function(user) {
+      if (!user) {
+        developerAuthorized = false;
+        document.getElementById("generatorCard").style.display = "none";
+        showBanner("Developer authentication required. Redirecting to Developer Console...", "error");
+        setTimeout(function() {
+          window.location.replace("dev.html");
+        }, 1200);
+        return;
+      }
+
+      try {
+        const accessSnapshot = await db.ref("developerAccess/" + user.uid).once("value");
+        const access = accessSnapshot.val();
+
+        if (access && access.enabled === true && access.role === "developer") {
+          developerAuthorized = true;
+          document.getElementById("generatorCard").style.display = "block";
+          loadCurrentAccessCode();
+        } else {
+          developerAuthorized = false;
+          document.getElementById("generatorCard").style.display = "none";
+          showBanner("Access Denied: Your Firebase account does not have developer privileges.", "error");
+        }
+      } catch (err) {
+        console.error("Developer authorization check failed:", err);
+        developerAuthorized = false;
+        showBanner("Unable to verify developer permissions. Check Firebase Realtime Database rules.", "error");
+      }
+    });
+  };
+</script>
+
+</body>
+</html>
